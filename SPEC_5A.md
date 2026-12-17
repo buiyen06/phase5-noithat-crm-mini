@@ -36,9 +36,9 @@ Mỗi câu hỏi đi kèm một phương án khuyến nghị để anh dễ ch�
    - *Lý do:* Tránh nhầm báo giá nháp thành doanh số và không bị lệch số liệu khi có đơn hủy. *(Anh chọn: Đồng ý / Sửa nhẹ)*
 
 6. **Phân quyền giữa Chủ xưởng và 2 Sales**
-   - *Vấn đề cần làm rõ:* Sales có được quyền xóa bớt khách không chốt để gọn danh sách hay không?
-   - *Phương án khuyến nghị:* Sales chỉ được đọc và cập nhật ghi chú, trạng thái trên đúng khách được giao; không được xem/sửa khách của sales kia, không được xóa hồ sơ khách hàng hay lịch sử chăm sóc. Chủ xưởng xem toàn bộ, quản lý phân công, quản lý bảng giá và xử lý điều chỉnh khi đơn đã chốt bị hủy.
-   - *Lý do:* Ngăn việc xem trộm khách của đồng nghiệp hoặc xóa khách khó để làm đẹp tỷ lệ chốt. *(Anh chọn: Đồng ý / Sửa nhẹ)*
+   - *Vấn đề cần làm rõ:* Sales có được xóa khách không chốt hoặc sửa lại giá trị hợp đồng sau khi đã chốt không?
+   - *Phương án khuyến nghị:* Sales chỉ được đọc và cập nhật ghi chú, trạng thái trên đúng khách được giao; không được xem/sửa khách của sales kia, không được xóa hồ sơ hay lịch sử chăm sóc, và không tự sửa giá trị đơn sau khi đã chốt. Chủ xưởng xem toàn bộ, quản lý phân công, sửa bảng giá và điều chỉnh khi đơn chốt bị hủy.
+   - *Lý do:* Ngăn xem trộm khách đồng nghiệp, xóa khách khó để làm đẹp tỷ lệ chốt hoặc sửa khống doanh số. *(Anh chọn: Đồng ý / Sửa nhẹ)*
 
 7. **Kênh thông báo Telegram để vừa báo nhanh vừa không lộ khách giữa 2 sales**
    - *Vấn đề cần làm rõ:* Nếu bắn đầy đủ số điện thoại vào nhóm Telegram chung có cả 2 sales thì sales còn lại vẫn thấy được số của đồng nghiệp. Anh muốn nhận tin riêng hay dùng nhóm chung che số?
@@ -51,7 +51,7 @@ Mỗi câu hỏi đi kèm một phương án khuyến nghị để anh dễ ch�
 
 ### Bốn luồng nghiệp vụ chính
 
-- **Khách hàng (tối ưu điện thoại 390px):** Chọn loại công trình và hạng mục -> nhập kích thước/số lượng, chất liệu -> xem giá dự kiến kèm lưu ý tham khảo -> nhập tên và số điện thoại -> bấm gửi (khóa nút chống bấm đúp) -> nhận xác nhận có mã yêu cầu.
+- **Khách hàng (tối ưu điện thoại 390px):** Chọn loại công trình và hạng mục -> nhập kích thước/số lượng dương hợp lệ và chất liệu -> xem giá dự kiến kèm lưu ý tham khảo -> nhập tên và số điện thoại Việt Nam hợp lệ -> bấm gửi (khóa nút chống bấm đúp) -> nhận mã yêu cầu xác nhận.
 - **Nhân viên sales:** Đăng nhập -> nhận danh sách khách được phân công (lọc nhanh *Khách mới* và *Quá hạn liên hệ*) -> liên hệ khách -> ghi chú chăm sóc và đặt lịch liên hệ lại -> cập nhật trạng thái -> ghi nhận giá trị đơn khi chốt.
 - **Chủ xưởng:** Đăng nhập -> theo dõi toàn bộ khách hàng và cảnh báo khách chưa chăm sóc/quá hạn -> quản lý phân công và chuyển giao sales -> cập nhật bảng giá -> xem báo cáo giá trị đơn chốt cuối tháng theo từng sales và toàn xưởng.
 - **Telegram Bot:** Chỉ kích hoạt sau khi dữ liệu khách đã lưu thành công trên Supabase -> tạo bản ghi chờ gửi có khóa chống trùng -> gửi thông báo -> cập nhật trạng thái đã gửi hoặc thất bại; nếu thất bại, hiển thị cảnh báo cho chủ xưởng và hỗ trợ gửi lại.
@@ -71,25 +71,25 @@ Mỗi câu hỏi đi kèm một phương án khuyến nghị để anh dễ ch�
 
 - Dự kiến áp dụng **Row Level Security (RLS)** trực tiếp tại cơ sở dữ liệu Supabase, không chỉ ẩn nút trên giao diện.
 - **Khách vãng lai (`anon`):** Chỉ đọc danh mục đang hoạt động và gửi yêu cầu qua cổng tiếp nhận an toàn; không được đọc bảng khách hàng, yêu cầu hay nhân sự.
-- **Sales (`sales`):** RLS ràng buộc theo tài khoản đăng nhập (`auth.uid()`), chỉ cho đọc và cập nhật trên đúng khách được phân công; mọi yêu cầu truy cập trái phép qua API trực tiếp vào khách của sales khác đều bị từ chối hoặc trả về 0 dòng; chặn tuyệt đối quyền xóa hồ sơ khách hàng và sửa/xóa lịch sử chăm sóc.
-- **Chủ xưởng (`owner`):** Xem toàn bộ, chuyển giao phân công (sales cũ tự động mất quyền xem ngay khi chuyển), sửa bảng giá và xử lý đơn hủy sau chốt.
+- **Sales (`sales`):** RLS ràng buộc theo tài khoản đăng nhập (`auth.uid()`), chỉ cho đọc và cập nhật trên đúng khách được phân công; mọi yêu cầu truy cập trái phép qua API trực tiếp vào khách của sales khác đều bị từ chối hoặc trả về 0 dòng; chặn tuyệt đối quyền xóa hồ sơ khách hàng, sửa/xóa lịch sử chăm sóc và sửa giá trị đơn sau khi đã chốt.
+- **Chủ xưởng (`owner`):** Xem toàn bộ, chuyển giao phân công (sales cũ tự động mất quyền xem ngay khi chuyển), sửa bảng giá và xử lý đơn hủy sau chốt. Khi hai người cập nhật cùng một hồ sơ đồng thời, hệ thống kiểm tra phiên bản bản ghi (`updated_at`) để tránh ghi đè dữ liệu của nhau.
 
 ---
 
 ## 3. Sáu tình huống thực tế và phương án phòng ngừa
 
-1. **Khách bấm gửi nhiều lần hoặc gửi trùng số điện thoại:**
-   - *Rủi ro:* Tạo đơn rác, 2 sales cùng gọi tranh một khách hoặc ghi đè mất yêu cầu cũ.
-   - *Phòng ngừa:* Khóa nút khi đang gửi; chuẩn hóa số điện thoại 10 số; nếu cùng nội dung trong vòng 15 phút thì gộp yêu cầu lặp; nếu khác nhu cầu thì tạo yêu cầu mới gắn chung hồ sơ khách cũ, ưu tiên sales đang phụ trách.
+1. **Khách bấm gửi nhiều lần, gửi trùng SĐT hoặc hai khách gửi cùng lúc:**
+   - *Rủi ro:* Tạo đơn rác, 2 sales gọi tranh một khách, hoặc chia luân phiên bị lệch khi hai khách gửi đồng thời.
+   - *Phòng ngừa:* Khóa nút khi đang gửi; kiểm tra định dạng SĐT Việt Nam 10 số và kích thước/số lượng hợp lệ (> 0) ở cả giao diện lẫn cơ sở dữ liệu; cùng nội dung trong 15 phút thì gộp yêu cầu lặp, khác nhu cầu thì tạo yêu cầu mới gắn hồ sơ cũ; tuần tự hóa bước chia vòng tròn trong giao dịch DB để chia đều khi có nhiều khách gửi cùng lúc.
 2. **Telegram mất kết nối hoặc gửi lặp thông báo:**
    - *Rủi ro:* Mất số điện thoại khách khi Telegram lỗi mạng, hoặc gửi nhiều tin trùng gây nhiễu.
    - *Phòng ngừa:* Luôn lưu cơ sở dữ liệu trước khi gọi Telegram; quản lý trạng thái gửi bằng `telegram_notifications` có khóa chống trùng; cho phép gửi lại khi gặp lỗi mà không mất dữ liệu khách.
 3. **Nhóm Telegram chung làm lộ thông tin khách của sales khác:**
    - *Rủi ro:* Sales B đọc được số điện thoại khách của sales A ngay trên Telegram dù website đã khóa quyền.
    - *Phòng ngừa:* Ưu tiên gửi tin riêng cho đúng sales phụ trách và chủ xưởng; nếu dùng nhóm chung thì chỉ gửi thông tin tóm tắt đã che số điện thoại (`090***4567`) kèm đường dẫn mở CRM.
-4. **Sales xóa khách khó hoặc gọi API trực tiếp xem trộm khách đồng nghiệp:**
-   - *Rủi ro:* Gian lận tỷ lệ chốt đơn hoặc tranh khách của người khác.
-   - *Phòng ngừa:* Cưỡng chế RLS theo `auth.uid()` tại PostgreSQL và chặn thao tác xóa trên khách hàng, yêu cầu và lịch sử chăm sóc ngay ở tầng cơ sở dữ liệu.
+4. **Sales xóa khách khó, tự sửa giá đơn chốt hoặc gọi API xem trộm khách đồng nghiệp:**
+   - *Rủi ro:* Gian lận tỷ lệ chốt, sửa khống doanh số hoặc lấy khách của người khác bằng cách bỏ qua giao diện.
+   - *Phòng ngừa:* Cưỡng chế RLS theo `auth.uid()` tại PostgreSQL, chặn lệnh xóa trên khách hàng/yêu cầu/lịch sử chăm sóc và khóa chỉnh sửa giá trị đơn sau khi đã chốt đối với vai trò sales.
 5. **Bảng giá thay đổi sau khi khách đã nhận báo giá dự kiến:**
    - *Rủi ro:* Báo giá cũ đã gửi cho khách bị nhảy giá theo đơn giá mới, gây sai lệch đối chiếu.
    - *Phòng ngừa:* Lưu cố định đơn giá và thông tin hạng mục vào `quote_request_items` tại thời điểm gửi; ngừng bán hạng mục bằng xóa mềm thay vì xóa vật lý.
