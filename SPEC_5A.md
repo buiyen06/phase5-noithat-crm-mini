@@ -1,113 +1,114 @@
 # SPEC 5A — PHÂN TÍCH NGHIỆP VỤ & THIẾT KẾ GIẢI PHÁP MINI CRM XƯỞNG NỘI THẤT
 
-- **Đơn vị sử dụng dự kiến:** Xưởng nội thất thi công căn hộ & nhà phố (tên thương hiệu dự kiến: Mộc An Interior).
-- **Địa chỉ website dự kiến (chưa đăng ký):** `baogia.mocan-noithat.workers.dev` (không dùng tên cá nhân).
-- **Phạm vi Bước 5A:** Chốt nghiệp vụ, luồng vận hành, nhóm dữ liệu, phương án phòng ngừa rủi ro và hạ tầng 0 đồng/tháng trước khi lập trình ở Bước 5B.
+- **Đơn vị sử dụng dự kiến:** Xưởng nội thất thi công căn hộ và nhà phố (tên dự kiến: Mộc An Interior).
+- **Địa chỉ website dự kiến (chưa đăng ký):** `baogia.mocan-noithat.workers.dev`.
+- **Ghi chú phạm vi:** Toàn bộ các phương án dưới đây là **đề xuất thiết kế cần anh chủ xưởng xác nhận** trước khi triển khai Bước 5B, chưa phải yêu cầu đã phê duyệt chính thức.
 
 ---
 
 ## 1. Bảy câu hỏi làm rõ nghiệp vụ gửi Anh Chủ Xưởng
 
-Dưới đây là 7 điểm còn mở từ tin nhắn ban đầu. Mỗi câu hỏi đều kèm sẵn phương án khuyến nghị để anh chỉ cần chọn **Đồng ý** hoặc **Sửa nhẹ**.
+Mỗi câu hỏi đi kèm một phương án khuyến nghị để anh dễ chọn **Đồng ý** hoặc **Sửa nhẹ** trước khi làm hệ thống.
 
-1. **Cách tính mức giá ước tính cho từng hạng mục nội thất**
-   - *Vấn đề cần làm rõ:* Khi khách tự chọn hạng mục (tủ bếp, tủ quần áo, giường, kệ TV, trọn gói phòng), xưởng muốn tính theo mét dài, mét vuông hay theo bộ, và có chia cấp vật liệu không?
-   - *Phương án khuyến nghị:* Thiết lập danh mục hạng mục chuẩn của xưởng theo đơn vị thực tế (mét dài cho tủ bếp, m2 cho tủ áo/vách, bộ cho giường/bàn) kết hợp 2–3 mức vật liệu (Tiêu chuẩn, Khá, Cao cấp). Hệ thống hiển thị khoảng giá ước tính (±10%) kèm lưu ý cố định: *"Giá ước tính tham khảo, chốt chính thức sau khi khảo sát thực tế"*.
-   - *Lý do:* Khách dễ tự thao tác trên điện thoại trong khoảng 1 phút và tránh tranh cãi khi đo đạc thực tế có phát sinh. *(Xác nhận: Đồng ý / Sửa nhẹ)*
+1. **Cách tính giá dự kiến cho các hạng mục nội thất**
+   - *Vấn đề cần làm rõ:* Khi khách tự chọn hạng mục (tủ bếp, tủ quần áo, giường, kệ TV, trọn gói phòng), xưởng muốn tính theo kích thước (mét dài, m2), theo số lượng bộ, và có chia theo chất liệu không?
+   - *Phương án khuyến nghị:* Xây dựng bảng giá theo từng hạng mục với đơn vị quen thuộc (mét dài cho tủ bếp, m2 cho tủ áo/vách, bộ cho giường/bàn), kết hợp 2–3 mức chất liệu (Tiêu chuẩn, Khá, Cao cấp). Hệ thống hiển thị giá ước tính kèm dòng lưu ý cố định: *"Giá tham khảo, chưa phải giá hợp đồng chính thức"*. Công thức tính giá cụ thể sẽ chốt lại theo bảng giá thực tế của xưởng trước khi lập trình.
+   - *Lý do:* Khách dễ tự xem nhanh trên điện thoại và tránh hiểu nhầm giá ước tính là giá ký hợp đồng. *(Anh chọn: Đồng ý / Sửa nhẹ)*
 
 2. **Xử lý trùng số điện thoại và khách cũ quay lại**
-   - *Vấn đề cần làm rõ:* Nếu một khách bấm gửi 2 lần liên tiếp trong vài phút, hoặc khách cũ tháng sau quay lại hỏi làm thêm hạng mục mới thì hệ thống nên tạo đơn mới hay gộp lại?
-   - *Phương án khuyến nghị:* Chuẩn hóa số điện thoại Việt Nam 10 số làm mã định danh duy nhất của một hồ sơ khách hàng. Nếu cùng số điện thoại gửi lại trong vòng 15 phút, hệ thống gộp vào yêu cầu vừa tạo để tránh sinh đơn rác. Nếu khách cũ quay lại sau đó với nhu cầu mới, hệ thống tạo một yêu cầu báo giá mới gắn vào đúng hồ sơ khách cũ và ưu tiên giao lại cho nhân viên sales trước đây (chủ xưởng có thể đổi).
-   - *Lý do:* Tránh 2 sales cùng gọi tranh một khách, đồng thời giữ trọn lịch sử làm việc của khách quay lại. *(Xác nhận: Đồng ý / Sửa nhẹ)*
+   - *Vấn đề cần làm rõ:* Nếu một khách bấm gửi lặp lại trong vài phút hoặc khách cũ quay lại hỏi làm thêm hạng mục mới thì hệ thống nên xử lý thế nào?
+   - *Phương án khuyến nghị:* Chuẩn hóa số điện thoại Việt Nam về 10 chữ số và giữ đúng một hồ sơ khách hàng cho mỗi số điện thoại. Nếu khách gửi lại **cùng nội dung trong vòng 15 phút**, hệ thống xem là yêu cầu lặp để tránh tạo đơn rác. Nếu khách gửi **nhu cầu khác**, hệ thống vẫn tiếp nhận yêu cầu mới, liên kết vào đúng hồ sơ cũ và ưu tiên giao lại cho sales đang phụ trách mà không ghi đè lịch sử trước đó.
+   - *Lý do:* Không làm 2 sales gọi tranh một khách, đồng thời giữ đầy đủ lịch sử báo giá và chăm sóc. *(Anh chọn: Đồng ý / Sửa nhẹ)*
 
-3. **Cơ chế phân công khách cho 2 nhân viên sales**
-   - *Vấn đề cần làm rõ:* Khách mới để lại số điện thoại sẽ do hệ thống tự chia lần lượt cho 2 sales hay để chủ xưởng tự vào phân công?
-   - *Phương án khuyến nghị:* Hệ thống tự động chia vòng tròn (Round-Robin) giữa các sales đang ở trạng thái nhận khách. Khi một bạn nghỉ phép hoặc nghỉ việc, chủ xưởng tắt quyền nhận khách mới của bạn đó để đơn tự dồn sang người còn lại; chủ xưởng luôn có quyền chuyển khách sang sales khác bất cứ lúc nào.
-   - *Lý do:* Khách được gọi ngay trong 5–10 phút kể cả khi chủ xưởng đang bận ở công trình, chia khách công bằng và không bị ứ đơn. *(Xác nhận: Đồng ý / Sửa nhẹ)*
+3. **Cơ chế phân công khách hàng cho 2 nhân viên sales**
+   - *Vấn đề cần làm rõ:* Khách mới để lại số điện thoại sẽ do hệ thống tự chia lần lượt hay để anh chủ xưởng tự vào bấm giao việc?
+   - *Phương án khuyến nghị:* Tự động phân công luân phiên (vòng tròn) cho 2 sales đang ở trạng thái hoạt động; mỗi yêu cầu chỉ gắn duy nhất một sales phụ trách. Khi một bạn nghỉ phép hoặc nghỉ việc, anh tắt nhận khách của bạn đó để đơn dồn sang người còn lại; anh luôn có quyền chuyển giao khách sang sales khác và hệ thống tự lưu lịch sử chuyển giao.
+   - *Lý do:* Khách được gọi sớm ngay cả khi anh bận ở công trình, chia khách công bằng và không bị bỏ sót. *(Anh chọn: Đồng ý / Sửa nhẹ)*
 
-4. **Trạng thái chăm sóc và theo dõi lịch sử gọi lại**
-   - *Vấn đề cần làm rõ:* Chủ xưởng cần theo dõi tiến độ chăm sóc qua các mốc nào để biết ngay sales đã gọi hay chưa?
-   - *Phương án khuyến nghị:* Áp dụng 6 trạng thái gọn rõ: **Mới vào** -> **Đã gọi / Đang tư vấn** -> **Đã hẹn khảo sát** -> **Đã gửi báo giá chi tiết** -> **Đã chốt đơn** hoặc **Không chốt / Tạm dừng** (bắt buộc ghi lý do). Mỗi lần liên hệ đều thêm một dòng ghi chú kèm thời gian và ngày hẹn gọi lại.
-   - *Lý do:* Chủ xưởng chỉ cần nhìn mục khách "Mới vào chưa gọi" hoặc "Quá hạn hẹn gọi lại" là phát hiện ngay trường hợp quên chăm khách. *(Xác nhận: Đồng ý / Sửa nhẹ)*
+4. **Quy trình chăm sóc khách hàng và nhắc gọi lại**
+   - *Vấn đề cần làm rõ:* Anh muốn theo dõi tiến độ chăm sóc khách qua mấy bước để biết ngay sales đã gọi hay chưa?
+   - *Phương án khuyến nghị:* Áp dụng quy trình gọn 5 trạng thái: **Khách mới** -> **Đã liên hệ** -> **Đang tư vấn** -> **Đã chốt** hoặc **Không chốt**. Mỗi lần tương tác đều lưu ghi chú, lịch sử đổi trạng thái và thời điểm dự kiến liên hệ lại. Màn hình của anh sẽ đánh dấu rõ khách mới chưa được gọi hoặc quá hạn liên hệ lại.
+   - *Lý do:* Đơn giản để sales chịu cập nhật hàng ngày trên điện thoại, đủ thông tin để anh kiểm soát rớt đơn. *(Anh chọn: Đồng ý / Sửa nhẹ)*
 
-5. **Cách xác định giá trị đơn chốt và báo cáo cuối tháng**
-   - *Vấn đề cần làm rõ:* Báo cáo cuối tháng nên tính doanh số theo giá trị hợp đồng đã ký hay theo số tiền khách đã chuyển khoản thực tế?
-   - *Phương án khuyến nghị:* Tách rõ 3 số liệu trên từng yêu cầu: (1) *Giá báo ước tính* (chỉ tham khảo, không cộng vào doanh thu), (2) *Giá trị hợp đồng chốt* (nhập khi chuyển trạng thái Đã chốt đơn), và (3) *Tiền đã thu/cọc* (tùy chọn ghi nhận). Báo cáo cuối tháng tính theo tổng giá trị hợp đồng chốt trong tháng, tách riêng các đơn chốt sau đó bị hủy để không đội doanh số.
-   - *Lý do:* Không bị nhầm báo giá nháp thành doanh thu thật và dễ đối soát thưởng cho sales. *(Xác nhận: Đồng ý / Sửa nhẹ)*
+5. **Cách tính báo cáo doanh số cuối tháng và đơn chốt bị hủy**
+   - *Vấn đề cần làm rõ:* Cuối tháng anh muốn thống kê theo giá trị hợp đồng đã chốt, hay xưởng có cần theo dõi thêm số tiền khách đã chuyển khoản thực tế không?
+   - *Phương án khuyến nghị:* Tách riêng 3 con số: (1) *Giá báo dự kiến* (chỉ tham khảo), (2) *Giá trị hợp đồng đã chốt*, và (3) *Tiền thực thu* (chỉ bật nếu anh cần ghi nhận từng đợt thanh toán). Báo cáo giá trị đơn chốt theo tháng chỉ cộng các đơn hợp lệ theo **ngày chốt**, loại trừ các đơn đã chốt nhưng sau đó bị hủy (vẫn giữ lịch sử hủy để đối chiếu). Không gọi giá trị đơn chốt là tiền thực thu khi chưa có nghiệp vụ thu tiền.
+   - *Lý do:* Tránh nhầm báo giá nháp thành doanh số và không bị lệch số liệu khi có đơn hủy. *(Anh chọn: Đồng ý / Sửa nhẹ)*
 
-6. **Giới hạn quyền hạn giữa Chủ xưởng và 2 Sales**
-   - *Vấn đề cần làm rõ:* Sales có được xóa khách không chốt hoặc sửa lại giá hợp đồng sau khi đã chốt không?
-   - *Phương án khuyến nghị:* Sales chỉ được xem và cập nhật ghi chú, trạng thái trên đúng khách được phân công; không được xem hoặc sửa khách của sales kia, không được xóa khách, không được sửa/xóa lịch sử ghi chú cũ và không tự sửa giá đơn sau khi chủ xưởng đã chốt. Chủ xưởng toàn quyền xem, điều phối phân công, quản lý bảng giá và điều chỉnh đơn hủy sau chốt.
-   - *Lý do:* Ngăn chặn việc lấy số khách của đồng nghiệp hoặc xóa khách khó để làm đẹp tỷ lệ chốt. *(Xác nhận: Đồng ý / Sửa nhẹ)*
+6. **Phân quyền giữa Chủ xưởng và 2 Sales**
+   - *Vấn đề cần làm rõ:* Sales có được quyền xóa bớt khách không chốt để gọn danh sách hay không?
+   - *Phương án khuyến nghị:* Sales chỉ được đọc và cập nhật ghi chú, trạng thái trên đúng khách được giao; không được xem/sửa khách của sales kia, không được xóa hồ sơ khách hàng hay lịch sử chăm sóc. Chủ xưởng xem toàn bộ, quản lý phân công, quản lý bảng giá và xử lý điều chỉnh khi đơn đã chốt bị hủy.
+   - *Lý do:* Ngăn việc xem trộm khách của đồng nghiệp hoặc xóa khách khó để làm đẹp tỷ lệ chốt. *(Anh chọn: Đồng ý / Sửa nhẹ)*
 
-7. **Nội dung thông báo Telegram và bảo mật số điện thoại giữa 2 sales**
-   - *Vấn đề cần làm rõ:* Nếu bắn nguyên số điện thoại khách vào nhóm Telegram chung có cả 2 sales thì sales còn lại vẫn thấy số điện thoại của đồng nghiệp. Xưởng muốn giữ nhóm chung hay gửi riêng?
-   - *Phương án khuyến nghị:* Khi khách gửi yêu cầu, hệ thống lưu vào cơ sở dữ liệu trước rồi mới gửi tin Telegram. Tin nhắn về nhóm chung chỉ hiển thị: Mã yêu cầu, hạng mục quan tâm, mức giá ước tính, tên sales phụ trách, số điện thoại đã che một phần (`090***4567`) và đường dẫn mở thẳng vào hệ thống CRM. Khi đăng nhập CRM, chỉ đúng sales phụ trách và chủ xưởng mới thấy đủ số điện thoại.
-   - *Lý do:* Giữ được tốc độ báo tin tức thì trên nhóm chung mà vẫn bảo vệ đúng yêu cầu không xem trộm khách giữa 2 sales. *(Xác nhận: Đồng ý / Sửa nhẹ)*
+7. **Kênh thông báo Telegram để vừa báo nhanh vừa không lộ khách giữa 2 sales**
+   - *Vấn đề cần làm rõ:* Nếu bắn đầy đủ số điện thoại vào nhóm Telegram chung có cả 2 sales thì sales còn lại vẫn thấy được số của đồng nghiệp. Anh muốn nhận tin riêng hay dùng nhóm chung che số?
+   - *Phương án khuyến nghị:* Hệ thống lưu khách hàng vào cơ sở dữ liệu trước rồi mới gửi Telegram. Ưu tiên gửi thông báo riêng cho đúng sales phụ trách và chủ xưởng; nếu xưởng vẫn muốn dùng nhóm Telegram chung thì tin nhắn trên nhóm chỉ hiển thị thông tin tóm tắt kèm số điện thoại đã che (`090***4567`), tên sales phụ trách và đường dẫn vào CRM để tránh lộ hồ sơ khách của sales khác.
+   - *Lý do:* Đáp ứng đồng thời yêu cầu gọi khách ngay và bảo mật khách hàng giữa 2 sales. *(Anh chọn: Đồng ý / Sửa nhẹ)*
 
 ---
 
 ## 2. Thiết kế luồng nghiệp vụ, dữ liệu và phân quyền tối giản
 
-### Bốn luồng vận hành chính
+### Bốn luồng nghiệp vụ chính
 
-- **Khách hàng (ưu tiên điện thoại 390px):** Chọn loại công trình (căn hộ/nhà phố) và các hạng mục -> nhập kích thước/số lượng và mức vật liệu -> xem ngay khoảng giá ước tính kèm ghi chú tham khảo -> nhập họ tên và số điện thoại -> bấm gửi và nhận mã yêu cầu xác nhận.
-- **Nhân viên sales:** Nhận thông báo có khách mới -> đăng nhập CRM -> xem danh sách khách được phân công (lọc nhanh "Chưa gọi" và "Đến hạn gọi lại") -> liên hệ khách -> ghi chú chăm sóc và cập nhật trạng thái -> nhập giá trị hợp đồng khi chốt đơn.
-- **Chủ xưởng:** Đăng nhập -> xem toàn bộ danh sách khách, cảnh báo khách mới chưa được gọi quá 30 phút -> phân công hoặc chuyển khách giữa 2 sales -> cập nhật bảng giá hạng mục -> xem báo cáo cuối tháng (tổng khách, tỷ lệ gọi, số đơn chốt, tổng giá trị hợp đồng theo từng sales và toàn xưởng).
-- **Bot Telegram:** Sau khi cơ sở dữ liệu lưu khách thành công, hệ thống tạo bản ghi chờ gửi (kèm khóa chống gửi trùng) -> gọi Telegram Bot API -> cập nhật trạng thái đã gửi hoặc gửi lỗi; nếu lỗi mạng, chủ xưởng thấy cảnh báo trên CRM và bấm gửi lại được ngay.
+- **Khách hàng (tối ưu điện thoại 390px):** Chọn loại công trình và hạng mục -> nhập kích thước/số lượng, chất liệu -> xem giá dự kiến kèm lưu ý tham khảo -> nhập tên và số điện thoại -> bấm gửi (khóa nút chống bấm đúp) -> nhận xác nhận có mã yêu cầu.
+- **Nhân viên sales:** Đăng nhập -> nhận danh sách khách được phân công (lọc nhanh *Khách mới* và *Quá hạn liên hệ*) -> liên hệ khách -> ghi chú chăm sóc và đặt lịch liên hệ lại -> cập nhật trạng thái -> ghi nhận giá trị đơn khi chốt.
+- **Chủ xưởng:** Đăng nhập -> theo dõi toàn bộ khách hàng và cảnh báo khách chưa chăm sóc/quá hạn -> quản lý phân công và chuyển giao sales -> cập nhật bảng giá -> xem báo cáo giá trị đơn chốt cuối tháng theo từng sales và toàn xưởng.
+- **Telegram Bot:** Chỉ kích hoạt sau khi dữ liệu khách đã lưu thành công trên Supabase -> tạo bản ghi chờ gửi có khóa chống trùng -> gửi thông báo -> cập nhật trạng thái đã gửi hoặc thất bại; nếu thất bại, hiển thị cảnh báo cho chủ xưởng và hỗ trợ gửi lại.
 
-### Tám nhóm dữ liệu tối giản trên Supabase (mức nghiệp vụ)
+### Các nhóm dữ liệu tối giản trên Supabase (mức nghiệp vụ)
 
-1. **Nhân sự & vai trò (`staff_users`):** Liên kết tài khoản đăng nhập (`owner` hoặc `sales`), trạng thái đang làm việc/nhận khách mới và thứ tự chia vòng tròn.
-2. **Danh mục & bảng giá (`catalog_items`):** Tên hạng mục, đơn vị tính, mức vật liệu, đơn giá hiện hành và trạng thái đang bán/ngừng bán (xóa mềm để không hỏng lịch sử).
-3. **Khách hàng (`customers`):** Định danh duy nhất bằng số điện thoại Việt Nam chuẩn hóa 10 số, họ tên, nguồn đến (Facebook/Zalo/Web) và sales phụ trách hiện tại.
-4. **Yêu cầu báo giá (`quote_requests`):** Liên kết khách hàng và duy nhất một sales phụ trách, mã yêu cầu, tổng giá ước tính tại thời điểm gửi, trạng thái chăm sóc, ngày hẹn gọi lại, giá trị hợp đồng chốt, tiền đã thu và lý do hủy/không chốt.
-5. **Chi tiết báo giá (`quote_request_items`):** Lưu bản chụp cố định (snapshot) tên hạng mục, đơn vị, kích thước/số lượng và đơn giá tại thời điểm khách gửi để không bị thay đổi khi xưởng điều chỉnh bảng giá về sau.
-6. **Lịch sử phân công (`assignment_logs`):** Bảng chỉ thêm mới, ghi lại mọi lần tự chia hoặc chủ xưởng chuyển khách giữa các sales.
-7. **Lịch sử chăm sóc (`care_logs`):** Bảng chỉ thêm mới, lưu từng lần gọi điện, ghi chú và thay đổi trạng thái kèm người thực hiện và thời gian.
-8. **Nhật ký thông báo Telegram (`telegram_notifications`):** Lưu khóa chống gửi trùng, trạng thái gửi (`pending`, `sent`, `failed`), số lần thử và mã lỗi để xử lý khi Telegram gián đoạn.
+1. **Nhân sự và vai trò (`staff_users`):** Tài khoản đăng nhập, vai trò (`owner` / `sales`), trạng thái hoạt động nhận khách, thứ tự chia luân phiên và định danh nhận tin Telegram (nếu dùng gửi riêng).
+2. **Danh mục và bảng giá (`catalog_items`):** Hạng mục nội thất, đơn vị tính, mức chất liệu, đơn giá hiện hành và trạng thái hoạt động/ngừng bán (xóa mềm).
+3. **Khách hàng (`customers`):** Định danh duy nhất bằng số điện thoại chuẩn hóa 10 chữ số, họ tên, nguồn khách và sales phụ trách hiện tại.
+4. **Yêu cầu báo giá (`quote_requests`):** Liên kết 1 khách hàng và duy nhất 1 sales phụ trách, mã yêu cầu, tổng giá dự kiến lúc gửi, trạng thái chăm sóc, ngày dự kiến liên hệ lại, ngày chốt, giá trị đơn chốt, tiền thực thu (nếu bật) và lý do hủy/không chốt.
+5. **Chi tiết báo giá (`quote_request_items`):** Lưu bản chụp cố định (snapshot) tên hạng mục, đơn vị, kích thước/số lượng, chất liệu và đơn giá tại thời điểm khách gửi để bảng giá mới không làm sai báo giá cũ.
+6. **Lịch sử phân công (`assignment_logs`):** Chỉ thêm mới, lưu mọi lần chia tự động hoặc chủ xưởng chuyển giao sales.
+7. **Lịch sử chăm sóc (`care_logs`):** Chỉ thêm mới, lưu toàn bộ ghi chú liên hệ và thay đổi trạng thái kèm người thực hiện và thời gian.
+8. **Trạng thái thông báo Telegram (`telegram_notifications`):** Lưu khóa chống gửi lặp, trạng thái (`pending`, `sent`, `failed`), số lần thử và lỗi gần nhất.
 
-### Cơ chế phân quyền (áp dụng RLS tại tầng Database)
+### Phân quyền và kiểm soát truy cập
 
-- **Khách vãng lai (`anon`):** Chỉ đọc danh mục đang hoạt động và gửi yêu cầu qua hàm tiếp nhận an toàn; không được đọc trực tiếp dữ liệu khách hàng, yêu cầu hay nhân sự.
-- **Nhân viên sales (`sales`):** Chính sách Row Level Security (RLS) trên PostgreSQL lọc cứng theo mã tài khoản đăng nhập (`auth.uid()`), chỉ cho xem và cập nhật trên đúng khách được phân công; chặn tuyệt đối lệnh xóa dữ liệu trên mọi bảng nghiệp vụ và chặn sửa/xóa lịch sử chăm sóc.
-- **Chủ xưởng (`owner`):** Xem và quản lý toàn bộ khách hàng, chuyển giao sales (ngay khi chuyển, sales cũ tự động mất quyền xem), cập nhật bảng giá, xử lý đơn hủy sau chốt và xem báo cáo tổng hợp.
+- Dự kiến áp dụng **Row Level Security (RLS)** trực tiếp tại cơ sở dữ liệu Supabase, không chỉ ẩn nút trên giao diện.
+- **Khách vãng lai (`anon`):** Chỉ đọc danh mục đang hoạt động và gửi yêu cầu qua cổng tiếp nhận an toàn; không được đọc bảng khách hàng, yêu cầu hay nhân sự.
+- **Sales (`sales`):** RLS ràng buộc theo tài khoản đăng nhập (`auth.uid()`), chỉ cho đọc và cập nhật trên đúng khách được phân công; mọi yêu cầu truy cập trái phép qua API trực tiếp vào khách của sales khác đều bị từ chối hoặc trả về 0 dòng; chặn tuyệt đối quyền xóa hồ sơ khách hàng và sửa/xóa lịch sử chăm sóc.
+- **Chủ xưởng (`owner`):** Xem toàn bộ, chuyển giao phân công (sales cũ tự động mất quyền xem ngay khi chuyển), sửa bảng giá và xử lý đơn hủy sau chốt.
 
 ---
 
 ## 3. Sáu tình huống thực tế và phương án phòng ngừa
 
-1. **Khách bấm gửi nhiều lần liên tiếp hoặc trùng số điện thoại:**
-   - *Rủi ro:* Mạng chập chờn khiến khách bấm gửi 2–3 lần tạo đơn rác và chia cho cả 2 sales tranh nhau gọi.
-   - *Phòng ngừa:* Khóa nút gửi khi đang xử lý; chuẩn hóa số điện thoại về 10 chữ số; tự động gộp các yêu cầu trùng số điện thoại trong cửa sổ 15 phút ở tầng cơ sở dữ liệu và chỉ gửi 1 thông báo Telegram.
-2. **Telegram nghẽn mạng hoặc gửi trùng thông báo:**
-   - *Rủi ro:* Gọi Telegram trước khi lưu dữ liệu làm mất luôn số điện thoại khách khi Telegram lỗi, hoặc thử lại nhiều lần gây spam nhóm.
-   - *Phòng ngừa:* Luôn lưu khách hàng vào Supabase thành công trước trong một giao dịch an toàn; ghi nhật ký `telegram_notifications` kèm khóa chống trùng; nếu gửi lỗi vẫn giữ nguyên khách trong CRM, báo lỗi cho chủ xưởng và hỗ trợ gửi lại có kiểm soát.
-3. **Nhóm Telegram chung làm lộ số điện thoại của sales khác:**
-   - *Rủi ro:* Dù website đã khóa quyền xem chéo, sales B vẫn đọc được số điện thoại khách của sales A ngay trên nhóm Telegram chung.
-   - *Phòng ngừa:* Tin nhắn nhóm chung chỉ hiển thị số điện thoại đã che (`090***4567`), tên sales phụ trách và đường dẫn vào CRM; chỉ tài khoản đúng quyền mới xem được số đầy đủ sau khi đăng nhập.
-4. **Sales cố tình xóa khách khó hoặc gọi API trực tiếp để xem trộm khách đồng nghiệp:**
-   - *Rủi ro:* Gian lận tỷ lệ chốt đơn hoặc lấy khách của người khác bằng cách bỏ qua giao diện.
-   - *Phòng ngừa:* Cưỡng chế phân quyền RLS ngay tại PostgreSQL theo JWT đăng nhập; cài ràng buộc/trigger cấm lệnh xóa trên khách hàng, yêu cầu và lịch sử chăm sóc.
-5. **Xưởng tăng giá vật liệu sau khi đã gửi báo giá ước tính cho khách:**
-   - *Rủi ro:* Tháng này khách xem 120 triệu, tháng sau gỗ tăng lên 140 triệu khiến báo giá cũ bị nhảy số khi mở lại.
-   - *Phòng ngừa:* Chụp cố định đơn giá và tên hạng mục vào `quote_request_items` tại thời điểm khách gửi; danh mục cũ chỉ chuyển sang ngừng bán (xóa mềm), không xóa vật lý.
-6. **Báo cáo cuối tháng tính nhầm giá ước tính hoặc đơn chốt bị hủy thành doanh thu & lỗi hiển thị Mobile 390px:**
-   - *Rủi ro:* Cộng nhầm báo giá nháp hoặc đơn hủy làm sai doanh số tháng; giao diện báo giá bị tràn ngang trên điện thoại 390px khiến khách từ Facebook/Zalo thoát trang.
-   - *Phòng ngừa:* Báo cáo cuối tháng chỉ tổng hợp cột `contract_value` của các đơn ở trạng thái Đã chốt và chưa hủy; giao diện khách hàng thiết kế chuẩn di động 390px (không tràn ngang, nút bấm rõ ràng).
+1. **Khách bấm gửi nhiều lần hoặc gửi trùng số điện thoại:**
+   - *Rủi ro:* Tạo đơn rác, 2 sales cùng gọi tranh một khách hoặc ghi đè mất yêu cầu cũ.
+   - *Phòng ngừa:* Khóa nút khi đang gửi; chuẩn hóa số điện thoại 10 số; nếu cùng nội dung trong vòng 15 phút thì gộp yêu cầu lặp; nếu khác nhu cầu thì tạo yêu cầu mới gắn chung hồ sơ khách cũ, ưu tiên sales đang phụ trách.
+2. **Telegram mất kết nối hoặc gửi lặp thông báo:**
+   - *Rủi ro:* Mất số điện thoại khách khi Telegram lỗi mạng, hoặc gửi nhiều tin trùng gây nhiễu.
+   - *Phòng ngừa:* Luôn lưu cơ sở dữ liệu trước khi gọi Telegram; quản lý trạng thái gửi bằng `telegram_notifications` có khóa chống trùng; cho phép gửi lại khi gặp lỗi mà không mất dữ liệu khách.
+3. **Nhóm Telegram chung làm lộ thông tin khách của sales khác:**
+   - *Rủi ro:* Sales B đọc được số điện thoại khách của sales A ngay trên Telegram dù website đã khóa quyền.
+   - *Phòng ngừa:* Ưu tiên gửi tin riêng cho đúng sales phụ trách và chủ xưởng; nếu dùng nhóm chung thì chỉ gửi thông tin tóm tắt đã che số điện thoại (`090***4567`) kèm đường dẫn mở CRM.
+4. **Sales xóa khách khó hoặc gọi API trực tiếp xem trộm khách đồng nghiệp:**
+   - *Rủi ro:* Gian lận tỷ lệ chốt đơn hoặc tranh khách của người khác.
+   - *Phòng ngừa:* Cưỡng chế RLS theo `auth.uid()` tại PostgreSQL và chặn thao tác xóa trên khách hàng, yêu cầu và lịch sử chăm sóc ngay ở tầng cơ sở dữ liệu.
+5. **Bảng giá thay đổi sau khi khách đã nhận báo giá dự kiến:**
+   - *Rủi ro:* Báo giá cũ đã gửi cho khách bị nhảy giá theo đơn giá mới, gây sai lệch đối chiếu.
+   - *Phòng ngừa:* Lưu cố định đơn giá và thông tin hạng mục vào `quote_request_items` tại thời điểm gửi; ngừng bán hạng mục bằng xóa mềm thay vì xóa vật lý.
+6. **Sai lệch báo cáo doanh số (nhầm giá dự kiến / đơn hủy) và lỗi giao diện điện thoại 390px:**
+   - *Rủi ro:* Cộng nhầm giá báo dự kiến hoặc đơn đã hủy thành doanh số tháng; form báo giá tràn ngang trên điện thoại khiến khách thoát trang.
+   - *Phòng ngừa:* Báo cáo tháng chỉ tính `contract_value` của đơn hợp lệ theo ngày chốt, tách riêng đơn hủy và không gọi là tiền thực thu khi chưa có nghiệp vụ thu tiền; thiết kế giao diện ưu tiên di động 390px không tràn ngang.
 
 ---
 
 ## 4. Phương án hạ tầng 0 đồng/tháng và bảo mật
 
-| Thành phần | Nền tảng (Gói miễn phí) | Hạn mức chính thức & Lưu ý vận hành |
+| Thành phần | Nền tảng miễn phí | Giới hạn chính thức và lưu ý vận hành |
 |---|---|---|
-| Cơ sở dữ liệu & Đăng nhập | **Supabase Free** (0 đ/tháng) | 500 MB DB, 50.000 MAU, 5 GB egress, tối đa 2 project hoạt động. *Giới hạn cần lưu ý:* tự tạm dừng sau 7 ngày không có truy cập và không có sao lưu tự động (cần xuất dữ liệu định kỳ). Quy mô 20–30 khách/ngày ước tính dùng dưới 5 MB/năm. |
-| Website & API Edge | **Cloudflare Workers Free** (0 đ/tháng) | 100.000 lượt gọi/ngày, 10 ms CPU/lần gọi (không tính thời gian chờ mạng gọi Supabase/Telegram), 128 MB RAM. |
-| Thông báo tức thì | **Telegram Bot API Free** (0 đ/tháng) | Giới hạn ~30 tin/giây và ~20 tin/phút trong một nhóm, đáp ứng dư tải nhu cầu 20–30 khách/ngày. |
-| Lưu trữ mã nguồn | **GitHub Free** (0 đ/tháng) | Quản lý mã nguồn và tài liệu, không lưu mật khẩu hay khóa truy cập. |
+| Cơ sở dữ liệu & Đăng nhập | **Supabase Free** (0 đ/tháng) | 500 MB DB, 50.000 MAU, 5 GB egress, tối đa 2 project hoạt động. Tự tạm dừng sau 7 ngày không có truy cập và không có sao lưu tự động (cần xuất dữ liệu định kỳ). Với 20–30 khách/ngày, dung lượng ước tính dưới 5 MB/năm. |
+| Website & API Edge | **Cloudflare Workers Free** (0 đ/tháng) | 100.000 lượt gọi/ngày, 10 ms CPU/lần gọi (không tính thời gian chờ mạng), 128 MB RAM. |
+| Thông báo tức thì | **Telegram Bot API Free** (0 đ/tháng) | Khoảng 30 tin/giây toàn cục và 20 tin/phút trong một nhóm, đáp ứng dư tải 20–30 khách/ngày. |
+| Lưu trữ mã nguồn | **GitHub Free** (0 đ/tháng) | Chỉ lưu mã nguồn và tài liệu, không lưu thông tin bí mật hay dữ liệu khách hàng. |
 
 **Quản lý biến bí mật (Secrets):**
-- Tuyệt đối không đưa token, mật khẩu hay khóa kết nối vào GitHub hoặc file cấu hình `wrangler.jsonc`.
-- Khi phát triển cục bộ: lưu trong `.env` / `.dev.vars` (khai báo chặn trong `.gitignore`).
-- Khi chạy thực tế trên Cloudflare Workers: nạp toàn bộ qua lệnh `npx wrangler secret put` cho các biến: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (mọi thao tác của nhân viên và chủ xưởng đi qua JWT đăng nhập kết hợp RLS, không lộ khóa quản trị ra trình duyệt).
+- Không lưu token, mật khẩu hay khóa truy cập trong mã nguồn GitHub hoặc `wrangler.jsonc`.
+- Cục bộ: lưu trong `.env` / `.dev.vars` (chặn đẩy lên Git qua `.gitignore`).
+- Môi trường chạy thật: nạp qua `npx wrangler secret put` trên Cloudflare Workers cho `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`; các yêu cầu quản trị sử dụng JWT người dùng đi qua RLS, không lộ khóa quản trị ra trình duyệt.
